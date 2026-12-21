@@ -36,7 +36,7 @@ def test_load_dump_switchboard(backend):
 
 @pytest.mark.parametrize("backend", ["mem", "db"])
 def test_load_wikiconv(backend):
-    corpus = Corpus(download("wikiconv-2004"), backend=backend)
+    corpus = Corpus(download("wikiconv-english-2004"), backend=backend)
     corpus.dump("switchboard-corpus")
 
 
