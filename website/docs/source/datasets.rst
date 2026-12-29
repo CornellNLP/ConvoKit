@@ -596,6 +596,23 @@ A dataset of tutoring dialogues where expert human teachers tutor an AI "student
 
    </div>
 
+LLM Facilitation Dataset
+------------------------
+
+.. raw:: html
+
+   <div class="dataset-card" data-tags="AI mediator, online, synchronous, group, collaboration, medium size, medium conversations, speaker info, outcome labels">
+
+A dataset of group decision-making chats where groups of five are facilitated by an LLM (GPT-4o), a human facilitator, a one-time message, or no one, on a hidden profile task.
+
+* **Download name:** ``llm-facilitation-corpus``
+* **Tags:** AI mediator, online, synchronous, group, collaboration, medium size, medium conversations, speaker info, outcome labels
+* `Documentation <https://convokit.cornell.edu/documentation/llm-facilitation.html>`_
+
+.. raw:: html
+
+   </div>
+
 Custom Datasets
 ---------------
 

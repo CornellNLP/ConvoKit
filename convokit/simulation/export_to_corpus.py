@@ -9,14 +9,6 @@ An experiment export is the JSON returned by ``deliberate_lab.Client.export_expe
 - The messages each participant received from their private assistant become Supports of
   that conversation's PrivateAssistants. Each Support is also attached to the Utterance it
   replies to (the last chat message the participant saw).
-
-Example::
-
-    import json
-    from convokit.simulation import export_to_corpus
-
-    with open("experiment-export.json") as f:
-        corpus = export_to_corpus(json.load(f))
 """
 
 from __future__ import annotations
@@ -266,6 +258,14 @@ def export_to_corpus(exports: dict | Iterable[dict], keep_silent_supports: bool 
     Each Conversation's meta has the experiment ID and name, the cohort name, and the chat
     stage's description and blocks; its ai_meta has the speaker aliases (display names) and
     the conversation's PrivateAssistants.
+
+    Example::
+
+        import json
+        from convokit.simulation import export_to_corpus
+
+        with open("experiment-export.json") as f:
+            corpus = export_to_corpus(json.load(f))
 
     :param exports: an experiment export, or an iterable of them
     :param keep_silent_supports: whether to keep the messages an assistant sends when it decides

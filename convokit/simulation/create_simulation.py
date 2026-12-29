@@ -1,7 +1,8 @@
 """Run the agent conversations described by a simulation YAML on a ConvoArena backend.
 
-This is the lower-level API behind :func:`convokit.simulation.simulation.simulate`. :func:`create_simulation`
-runs the conversations on a backend that is already running (a local emulator suite via
+This is what :func:`convokit.simulation.simulation.simulate` uses when it is given a
+``project_id`` or ``backend`` (local runs use traust-sim instead, see
+:mod:`convokit.simulation.traust_sim`). :func:`create_simulation` runs the conversations on a backend that is already running (a local emulator suite via
 :class:`convokit.simulation.local_backend.LocalBackend`, or your own ConvoArena deployment via
 :class:`FirebaseBackend`) and returns them as a ConvoKit Corpus.
 
@@ -34,11 +35,12 @@ every cohort of their experiment.
 Requirements:
 
 - A Gemini API key for the agents. Without one, the agents are created but every model call
-  fails, so no messages are sent. :func:`convokit.simulation.simulation.simulate` stores the key in the local
-  backend for you; on your own deployment, save it in the web UI's Settings.
+  fails, so no messages are sent. On your own deployment, save it in the web UI's Settings;
+  on local emulators, :func:`main` stores it in the backend for you.
 - To start the emulators from source (as :func:`main` does), a ConvoArena checkout set
-  up as described in :mod:`convokit.simulation.local_backend`. :func:`convokit.simulation.simulation.simulate` uses the backend
-  container instead and needs no checkout.
+  up as described in :mod:`convokit.simulation.local_backend`. To run simulations locally
+  without a checkout, use :func:`convokit.simulation.simulation.simulate`, which runs them with
+  traust-sim.
 
 Running this module as a script runs a simulation on the emulators of a local ConvoArena
 checkout and prints the resulting transcripts (see :func:`main`)::
@@ -184,6 +186,8 @@ def load_simulation_config(sim_yaml: str | Path | dict) -> dict:
     :return: the simulation config
     :raises ValueError: if ``sim_yaml`` is None, or the config is not a mapping or defines no
         pairings
+    :raises FileNotFoundError: if ``sim_yaml`` is a string that is neither an existing file nor
+        YAML text describing a mapping
     """
     if sim_yaml is None:
         raise ValueError("sim_yaml is required: a path to the simulation YAML, its text, or a dict")
@@ -193,6 +197,11 @@ def load_simulation_config(sim_yaml: str | Path | dict) -> dict:
         config = yaml.safe_load(Path(sim_yaml).read_text(encoding="utf-8"))
     else:
         config = yaml.safe_load(sim_yaml)
+        if isinstance(config, str) or config is None:
+            # a single line that isn't a mapping: most likely a path to a file that doesn't exist
+            raise FileNotFoundError(
+                f"simulation YAML file not found: {sim_yaml!r} (resolved from {os.getcwd()})"
+            )
     if not isinstance(config, dict) or not config.get("pairings"):
         raise ValueError("the simulation YAML must define at least one pairing")
     return config
