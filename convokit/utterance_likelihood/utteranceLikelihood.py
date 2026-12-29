@@ -98,15 +98,16 @@ class UtteranceLikelihood(Transformer):
         for i, convo in enumerate(test_convos):
             if i % verbosity == 0 and i > 0:
                 print(i, "/", len(test_convos))
-            likelihoods = likelihoods[i]
+            convo_likelihoods = likelihoods[i]
             for utt in convo.iter_utterances():
-                if utt.id in likelihoods:
-                    utt.meta[self.likelihood_attribute_name] = likelihoods[utt.id]
+                if utt.id in convo_likelihoods:
+                    utt.meta[self.likelihood_attribute_name] = convo_likelihoods[utt.id]
 
         return corpus
 
     def fit_transform(
         self,
+        corpus,
         train_selector=lambda convo: True,
         val_selector=lambda convo: True,
         test_selector=lambda convo: True,
@@ -135,7 +136,9 @@ class UtteranceLikelihood(Transformer):
         :param top_sample_size: Number of utterances to print for high probabilities
         :param bottom_sample_size: Number of utterances to print for low probabilities
         """
-        utts = [utt for utt in corpus.iter_utterances() if self.utterance in utt.meta]
+        utts = [
+            utt for utt in corpus.iter_utterances() if self.likelihood_attribute_name in utt.meta
+        ]
         sorted_utts = sorted(utts, key=lambda utt: utt.meta[self.likelihood_attribute_name])
         top_sample_size = min(top_sample_size, len(sorted_utts))
         bottom_sample_size = min(bottom_sample_size, len(sorted_utts))
