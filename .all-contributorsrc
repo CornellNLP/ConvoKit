@@ -465,6 +465,15 @@
         "example",
         "ideas"
       ]
+    },
+    {
+      "login": "Vlastimir0500",
+      "name": "VLastimir0500",
+      "avatar_url": "https://avatars.githubusercontent.com/u/308704130?v=4",
+      "profile": "https://github.com/Vlastimir0500",
+      "contributions": [
+        "bug"
+      ]
     }
   ],
   "contributorsPerLine": 7,
