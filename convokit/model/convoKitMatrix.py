@@ -99,6 +99,11 @@ class ConvoKitMatrix:
             return pd.DataFrame(mat[id_indices][:, col_indices], index=ids, columns=cols)
 
     def to_dict(self):
+        """
+        Converts each vector to a mapping of column names to values.
+
+        :return: a dictionary keyed by object ID, including zero values for sparse vectors
+        """
         if self.columns is None:
             raise ValueError(
                 "Matrix columns are missing. Update matrix.columns with a list of column names."
@@ -106,6 +111,8 @@ class ConvoKitMatrix:
         d = dict()
         for id, idx in self.ids_to_idx.items():
             row = self.matrix[idx]
+            if issparse(row):
+                row = row.toarray().ravel()
             d[id] = {self.columns[i]: v for i, v in enumerate(row)}
         return d
 
