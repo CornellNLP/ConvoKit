@@ -608,7 +608,7 @@ def dump_jsonlist_from_dict(entries, filename, index_key="id", value_key="value"
 
 
 def extract_meta_from_df(df):
-    meta_cols = [col.split(".")[1] for col in df if col.startswith("meta")]
+    meta_cols = [col.split(".", 1)[1] for col in df if col.startswith("meta.")]
     return meta_cols
 
 
